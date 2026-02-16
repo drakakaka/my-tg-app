@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мое мини-приложение</title>
+    <!-- Подключаем Telegram Web App SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        button {
+            background-color: var(--tg-theme-button-color, #40a7e3);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+        }
+        .card {
+            background-color: var(--tg-theme-secondary-bg-color, #f0f0f0);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Привет из Telegram!</h1>
+
+    <div class="card" id="userInfo">
+        <p>Загружаем данные...</p>
+    </div>
+
+    <button onclick="showAlert()">Показать сообщение</button>
+    <button onclick="closeApp()">Закрыть приложение</button>
+</div>
+
+<script>
+    // Инициализация Telegram Web App
+    const tg = window.Telegram.WebApp;
+
+    // Сообщаем Telegram, что приложение готово
+    tg.ready();
+
+    // Расширяем приложение на весь экран
+    tg.expand();
+
+    // Получаем данные пользователя
+    const user = tg.initDataUnsafe?.user;
+
+    // Показываем информацию о пользователе
+    const userInfoDiv = document.getElementById('userInfo');
+
+    if (user) {
+        userInfoDiv.innerHTML = `
+            <p><strong>Привет, ${user.first_name}!</strong></p>
+            <p>Твой ID: ${user.id}</p>
+            ${user.username ? `<p>@${user.username}</p>` : ''}
+        `;
+    } else {
+        userInfoDiv.innerHTML = '<p>Ты в Telegram? Если нет, открой через Telegram!</p>';
+    }
+
+    // Функция для кнопки
+    function showAlert() {
+        tg.showAlert('Кнопка работает! 🎉');
+    }
+
+    // Закрыть приложение
+    function closeApp() {
+        tg.close();
+    }
+
+    // Главная кнопка Telegram (синяя кнопка внизу)
+    tg.MainButton.setText('Главная кнопка');
+    tg.MainButton.onClick(function() {
+        tg.showAlert('Нажата главная кнопка!');
+    });
+    tg.MainButton.show();
+</script>
+</body>
+</html>
